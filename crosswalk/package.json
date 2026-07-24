@@ -15,6 +15,7 @@
     "node": ">=18.0.0"
   },
   "scripts": {
+    "test": "node --test scripts/validate.test.js",
     "generate": "node scripts/generate.js",
     "validate": "node scripts/validate.js",
     "compliance": "node scripts/compliance-report.js",

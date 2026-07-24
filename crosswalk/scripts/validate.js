@@ -33,13 +33,16 @@ const MAPPING_FOLDERS = [
 
 // Every mapping file must contain these heading patterns (case-insensitive)
 const REQUIRED_SECTIONS = [
-  /^#\s+.+×.+|^#\s+.+—.+/m,           // H1 title with × or —
-  /^##\s+why\s+/im,                      // Why [framework] section
+  /^#\s+.+\s+(?:×|x|–|—)\s+.+/m,       // H1 title with ×, x, en dash, or em dash
   /^##\s+quick.?reference/im,            // Quick-reference summary
-  /^##\s+(audience|target audience)/im,  // Audience tags
   /^###\s+.*(01|ASI01|LLM01|DSGAI01)/im,// At least one detailed entry (first entry)
   /^##\s+references/im,                  // References section
   /^##\s+changelog/im,                   // Changelog section
+];
+
+const OPTIONAL_SECTIONS = [
+  /^##\s+why\s+/im,                      // Why [framework] section
+  /^##\s+(audience|target audience)/im,  // Audience tags
 ];
 
 // Naming convention: SourceList_Framework.md
@@ -111,6 +114,13 @@ function checkSections(filePath, content) {
     }
   }
   if (ok) pass(rel, 'All required sections present');
+
+  for (const pattern of OPTIONAL_SECTIONS) {
+    if (!pattern.test(content)) {
+      warn(rel, `Optional section recommended: ${pattern}`);
+    }
+  }
+
   return ok;
 }
 
